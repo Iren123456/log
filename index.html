@@ -1,88 +1,248 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Log in</title>
-</head>
-<body>
-    <form id="form">
-        <h2>Sign Up</h2>
-        <table>
-            <tr>
-                <td>Name</td>
-                <td><input type="text" id="txt_Name"></td>
-            </tr>
-            <tr>
-                <td>Username</td>
-                <td><input type="text" id="txt_Username"></td>
-            </tr>
-            <tr>
-                <td>Password:</td>
-                <td><input type="password" id="txt_Password"></td>
-            </tr>
-            <tr>
-                <td><button type="button" onclick="signup()">SIGN UP</button></td>
-            </tr>
-        </table>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up & Login</title>
 
-        <h2>Log In</h2>
-        <table>
-            <tr>
-                <td>Username</td>
-                <td><input type="text" id="txt_login_username"></td>
-            </tr>
-            <tr>
-                <td>Password:</td>
-                <td><input type="password" id="txt_login_password"></td>
-            </tr>
-            <tr>
-                <td><button type="button" onclick="login()">LOG IN</button></td>
-            </tr>
-        </table>
-    </form>
-    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            width: 850px;
+            max-width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+            padding: 40px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            color: #5b4bdb;
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #777;
+            font-size: 14px;
+        }
+
+        .forms {
+            display: flex;
+            gap: 30px;
+        }
+
+        .form-box {
+            flex: 1;
+            padding: 25px;
+            border-radius: 15px;
+            background: #f8f9ff;
+            border: 1px solid #e5e7ff;
+        }
+
+        .form-box h2 {
+            color: #5b4bdb;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .input-group {
+            margin-bottom: 18px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            outline: none;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .input-group input:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 5px rgba(102, 126, 234, 0.3);
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            border: none;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 25px;
+            color: #888;
+            font-size: 13px;
+        }
+
+        @media (max-width: 700px) {
+            .forms {
+                flex-direction: column;
+            }
+
+            .container {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="header">
+            <h1>Welcome!</h1>
+            <p>Create an account or log in to get started.</p>
+        </div>
+
+        <div class="forms">
+
+            <!-- SIGN UP -->
+            <div class="form-box">
+                <h2>Sign Up</h2>
+
+                <div class="input-group">
+                    <label>Name</label>
+                    <input type="text" id="txt_Name" placeholder="Enter your full name">
+                </div>
+
+                <div class="input-group">
+                    <label>Username</label>
+                    <input type="text" id="txt_Username" placeholder="Create a username">
+                </div>
+
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" id="txt_Password" placeholder="Create a password">
+                </div>
+
+                <button type="button" onclick="signup()">SIGN UP</button>
+            </div>
+
+            <!-- LOGIN -->
+            <div class="form-box">
+                <h2>Log In</h2>
+
+                <div class="input-group">
+                    <label>Username</label>
+                    <input type="text" id="txt_login_username" placeholder="Enter your username">
+                </div>
+
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" id="txt_login_password" placeholder="Enter your password">
+                </div>
+
+                <button type="button" onclick="login()">LOG IN</button>
+            </div>
+
+        </div>
+
+        <div class="footer">
+            &copy; 2026 | Simple Sign Up and Login System
+        </div>
+
+    </div>
+
     <script>
-        let users = []; // Array to store user data
+        let users = [];
 
         function signup() {
-            const name = document.getElementById("txt_Name").value;
-            const username = document.getElementById("txt_Username").value;
+            const name = document.getElementById("txt_Name").value.trim();
+            const username = document.getElementById("txt_Username").value.trim();
             const password = document.getElementById("txt_Password").value;
 
             if (username !== "" && password !== "" && name !== "") {
-                // Check if the username already exists
-                const existingUser  = users.find(user => user.username === username);
-                if (existingUser ) {
+
+                const existingUser = users.find(user => user.username === username);
+
+                if (existingUser) {
                     alert("Username already exists. Please choose a different username.");
                 } else {
-                    // Add new user to the array
                     users.push({ name, username, password });
+
                     alert("You have successfully signed up!");
+
                     console.log("Name is: " + name);
                     console.log("Username is: " + username);
                     console.log("Password is: " + password);
+
+                    document.getElementById("txt_Name").value = "";
+                    document.getElementById("txt_Username").value = "";
+                    document.getElementById("txt_Password").value = "";
                 }
+
             } else {
                 alert("Please fill in all fields!");
             }
         }
 
         function login() {
-            const username = document.getElementById("txt_login_username").value;
+            const username = document.getElementById("txt_login_username").value.trim();
             const password = document.getElementById("txt_login_password").value;
 
             if (username !== "" && password !== "") {
-                // Check if the user exists and the password matches
-                const user = users.find(user => user.username === username && user.password === password);
+
+                const user = users.find(user =>
+                    user.username === username && user.password === password
+                );
+
                 if (user) {
                     alert("Login successful! Welcome, " + user.name);
                 } else {
                     alert("Incorrect username or password. Please try again.");
                 }
+
             } else {
                 alert("Please fill in all fields!");
             }
         }
     </script>
+
 </body>
 </html>
